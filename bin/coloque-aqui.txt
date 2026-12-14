@@ -1,0 +1,1 @@
+Coloque aqui o whisper-cli.exe e os arquivos .dll

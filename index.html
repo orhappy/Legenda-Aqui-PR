@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  body{margin:0;padding:16px;background:#232323;color:#ddd;font:13px "Segoe UI",sans-serif}
+  label{display:block;margin-bottom:12px}
+  select,input,button{box-sizing:border-box;width:100%;margin-top:4px;padding:7px;background:#1a1a1a;color:#eee;border:1px solid #444;border-radius:3px}
+  button{background:#2d7ff0;border:0;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.5;cursor:wait}
+  #status{white-space:pre-wrap;line-height:1.5}
+</style>
+</head>
+<body>
+  <label>Idioma do vídeo
+    <select id="idioma"><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option><option value="auto">Detectar</option></select>
+  </label>
+  <label>Modelo <select id="modelo"></select></label>
+  <label>Máximo de caracteres por legenda <input id="max" type="number" value="42" min="10" max="90"></label>
+  <button id="gerar">Gerar legendas</button>
+  <p id="status">Abra uma sequência e clique em Gerar legendas.</p>
+  <script src="main.js"></script>
+</body>
+</html>

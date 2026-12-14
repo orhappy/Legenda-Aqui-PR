@@ -1,0 +1,62 @@
+LEGENDAS LOCAIS - plugin de legendas automáticas para o Premiere Pro
+Funciona no Windows, com Premiere Pro 2025 (versão 25.0 ou mais nova).
+A transcrição roda no seu computador, offline, sem enviar nada para a internet.
+
+O QUE ELE FAZ
+- Transcreve o áudio da sequência aberta e cria uma faixa de legendas editável
+  (Janela/Window > Texto/Text > Legendas/Captions).
+- Se você marcar In (I) e Out (O), legenda só esse trecho.
+- Você pode escolher uma faixa de áudio específica (Somente A1, A2...).
+
+PREPARAÇÃO (3 itens, antes de instalar)
+
+1) Pasta bin\  - o motor de transcrição (whisper.cpp)
+   Baixe "whisper-bin-x64.zip" em https://github.com/ggml-org/whisper.cpp/releases
+   Link Download Direto https://github.com/ggml-org/whisper.cpp/releases/tag/b5907
+   Copie TODO o conteúdo (whisper-cli.exe e os .dll) para a pasta bin\
+
+2) Pasta models\  - o modelo de voz (escolha um)
+
+   Em https://huggingface.co/ggerganov/whisper.cpp/tree/main baixe:
+   - ggml-small.bin (466 MB): mais rápido menos preciso
+      Link Direto https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
+
+   - ggml-large-v3-turbo.bin (1,5 GB): mais preciso e mais lento
+      https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin
+
+   Coloque o arquivo na pasta models\ sem mudar o nome.
+
+3) Pasta presets\  - arquivo wav.epr (predefinição de exportação de áudio)
+   a) No Premiere, selecione a sequência e aperte Ctrl+M (Export).
+   b) Em Format/Formato, escolha "Waveform Audio" ("Áudio em forma de onda").
+   c) Clique nos três pontinhos (...) ao lado de Preset, escolha Save Preset
+      e dê o nome "wav".
+   d) Abra a lista Preset, clique em "More presets..." (Preset Manager),
+      selecione "wav" e use o botão de exportar predefinição.
+   e) Salve como wav.epr dentro da pasta presets\
+   (Os nomes dos botões podem variar um pouco entre versões do Premiere.)
+
+INSTALAÇÃO
+1) Feche o Premiere.
+2) Dê dois cliques em instalar.bat.
+3) Abra o Premiere. O painel fica em Janela > Extensões > Legendas Locais
+   (Window > Extensions > Legendas Locais).
+
+COMO USAR
+1) Abra a sequência. Se quiser, marque In e Out.
+2) No painel, escolha idioma, modelo, faixa de áudio e o máximo de
+   caracteres por legenda.
+3) Clique em Gerar legendas e aguarde. Vídeos longos demoram.
+Cada clique cria uma nova faixa de legendas; apague a anterior se for refazer.
+
+AVISOS
+- O instalar.bat ativa o "PlayerDebugMode" da Adobe, que permite carregar
+  extensões não assinadas como esta. É um ajuste do usuário atual no Windows.
+- Este plugin usa o formato de extensão CEP, que a Adobe está substituindo.
+  Funciona no Premiere 2025, mas pode parar de funcionar em versões futuras.
+- A transcrição usa o whisper.cpp e os modelos Whisper (licença MIT),
+  que não fazem parte deste pacote: cada pessoa baixa por conta própria.
+- Sempre é criado arquivos de .wav e .srt na pasta (C:\Users\User\Documents\LegendasLocais)
+   o arquivo .wav é apagado automaticamente, o .srt continua para você poder editar ele no projeto.
+- Plugin não oficial, sem garantia. Faça um teste com um trecho curto antes
+  de usar em um projeto importante. ✌️
